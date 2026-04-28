@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Scanner & Optimizer</title>
+    <meta name="description" content="Optimize your resume for Applicant Tracking Systems with our AI-powered scanner.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-file-signature"></i> ATS <span>Analyzer</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#scanner">Scanner</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#scanner" class="btn btn-primary">Try Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Homepage Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="badge">AI-Powered Resume Optimization</div>
+            <h1>Beat the ATS. <br><span class="gradient-text">Land Your Dream Job.</span></h1>
+            <p>Our advanced ATS scanner analyzes your resume against job descriptions, providing a detailed match score and actionable feedback to get you past the screening software and into the interview room.</p>
+            <div class="hero-buttons">
+                <a href="#scanner" class="btn btn-primary btn-lg">Scan Resume Now</a>
+                <a href="#about" class="btn btn-secondary btn-lg">Learn How It Works</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Accuracy</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Resumes Analyzed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3x</h3>
+                    <p>Interview Rate</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="glass-card hero-mockup">
+                <div class="mockup-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-line w-80"></div>
+                    <div class="mockup-line w-60"></div>
+                    <div class="mockup-line w-90"></div>
+                    <div class="mockup-score">
+                        <div class="circular-progress" data-progress="85">
+                            <span class="progress-value">85%</span>
+                        </div>
+                        <p>Excellent Match</p>
+                    </div>
+                </div>
+            </div>
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2>How Our <span class="gradient-text">AI Scanner</span> Works</h2>
+            <p>We use state-of-the-art NLP models to simulate how enterprise Applicant Tracking Systems evaluate your application.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Smart Extraction</h3>
+                <p>Our parser accurately extracts skills, experience, and education from complex resume formats (PDF & DOCX) just like enterprise systems.</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Keyword Targeting</h3>
+                <p>We cross-reference your resume against the target job description to identify missing critical keywords and phrases.</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Actionable Insights</h3>
+                <p>Get specific recommendations on structural improvements, action verb usage, and readability scoring to maximize impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATS Scanner & Improvement Section -->
+    <section id="scanner" class="scanner">
+        <div class="scanner-container glass-card">
+            <div class="scanner-header">
+                <h2>Analyze Your Resume</h2>
+                <p>Upload your document and provide the job description to get started.</p>
+            </div>
+            
+            <div class="scanner-workspace">
+                <!-- Input Area -->
+                <div class="input-panel">
+                    <div class="upload-area" id="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop your resume here</h3>
+                        <p>Supports PDF and DOCX formats (Max 5MB)</p>
+                        <input type="file" id="file-upload" hidden accept=".pdf,.docx">
+                        <button class="btn btn-outline" onclick="document.getElementById('file-upload').click()">Browse Files</button>
+                        <div id="file-name" class="file-name"></div>
+                    </div>
+                    
+                    <div class="jd-area">
+                        <label for="job-description">Target Job Description</label>
+                        <textarea id="job-description" placeholder="Paste the job description here to enable keyword matching..."></textarea>
+                    </div>
+                    
+                    <button id="analyze-btn" class="btn btn-primary btn-block">Analyze Resume <i class="fas fa-magic"></i></button>
+                </div>
+                
+                <!-- Results & Improvement Area (Hidden by default) -->
+                <div class="results-panel" id="results-panel" style="display: none;">
+                    
+                    <!-- Score & Classification -->
+                    <div class="results-top">
+                        <div class="score-container glass-card-dark">
+                            <h3>ATS Match Score</h3>
+                            <div class="circular-progress main-score" data-progress="78">
+                                <span class="progress-value">78%</span>
+                            </div>
+                            <p class="classification">Classification: <strong>Strong Fit</strong></p>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <i class="fas fa-tasks"></i>
+                                <div class="metric-info">
+                                    <h4>Action Verbs</h4>
+                                    <span class="metric-value">12 / 15</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-book-reader"></i>
+                                <div class="metric-info">
+                                    <h4>Readability</h4>
+                                    <span class="metric-value">65.4</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-file-alt"></i>
+                                <div class="metric-info">
+                                    <h4>Word Count</h4>
+                                    <span class="metric-value">450</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="metric-info">
+                                    <h4>Core Sections</h4>
+                                    <span class="metric-value">3 / 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Improvement Section -->
+                    <div id="improvement" class="improvement-section">
+                        <h3><i class="fas fa-wrench"></i> Improvement Feedback</h3>
+                        
+                        <div class="feedback-grid">
+                            <!-- Structural Insights -->
+                            <div class="feedback-card structural-feedback">
+                                <h4>Structural Suggestions</h4>
+                                <ul class="feedback-list">
+                                    <li class="warning"><i class="fas fa-exclamation-triangle"></i> Increase action verb usage to sound more dynamic.</li>
+                                    <li class="success"><i class="fas fa-check"></i> Great job including Education, Experience, and Skills sections.</li>
+                                    <li class="info"><i class="fas fa-info-circle"></i> Word count is optimal, keep it concise and impactful.</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Keyword Analysis -->
+                            <div class="feedback-card keyword-feedback">
+                                <h4>Keyword Analysis</h4>
+                                
+                                <div class="keyword-group">
+                                    <h5>Missing Keywords <span class="badge-red">Urgent</span></h5>
+                                    <div class="tags">
+                                        <span class="tag tag-missing">Docker</span>
+                                        <span class="tag tag-missing">CI/CD</span>
+                                        <span class="tag tag-missing">AWS</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="keyword-group">
+                                    <h5>Matched Keywords</h5>
+                                    <div class="tags">
+                                        <span class="tag tag-matched">Python</span>
+                                        <span class="tag tag-matched">Machine Learning</span>
+                                        <span class="tag tag-matched">Data Analysis</span>
+                                        <span class="tag tag-matched">SQL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-overlay" style="display: none;">
+                <div class="loader"></div>
+                <p>Analyzing your resume against ATS algorithms...</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-file-signature"></i> ATS <span>Analyzer</span>
+            </div>
+            <p>&copy; 2026 ATS Analyzer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
